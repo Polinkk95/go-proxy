@@ -1,0 +1,251 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "contact": {}
+    },
+    "paths": {
+        "/api/cache/invalidate": {
+            "post": {
+                "description": "Invalidates cache by key, prefix, regex or all",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "cache"
+                ],
+                "summary": "Invalidate cache",
+                "parameters": [
+                    {
+                        "description": "Invalidation type and value",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cache/stats": {
+            "get": {
+                "description": "Returns current cache size, hits, misses and configuration",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "cache"
+                ],
+                "summary": "Get cache statistics",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/ip_access/allowlists": {
+            "get": {
+                "description": "Returns whitelist, blacklist and graylist",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ip_access"
+                ],
+                "summary": "Get all IP lists",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Adds an IP address, CIDR or range to whitelist/blacklist/graylist",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ip_access"
+                ],
+                "summary": "Add IP to list",
+                "parameters": [
+                    {
+                        "description": "IP and type",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/ip_access/allowlists/{id}": {
+            "delete": {
+                "description": "Removes an IP address from whitelist/blacklist/graylist",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ip_access"
+                ],
+                "summary": "Remove IP from list",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "List type and IP (format: type:ip)",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/ip_access/check": {
+            "get": {
+                "description": "Checks if an IP address is allowed, denied or requires CAPTCHA",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ip_access"
+                ],
+                "summary": "Check IP access",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "IP address to check",
+                        "name": "ip",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/metrics": {
+            "get": {
+                "description": "Returns cache statistics and performance metrics",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "monitoring"
+                ],
+                "summary": "Get proxy metrics",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/rate_limit/stats": {
+            "get": {
+                "description": "Returns current rate limit status for a specific IP",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "rate_limit"
+                ],
+                "summary": "Get rate limit statistics for an IP",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "IP address (defaults to client IP)",
+                        "name": "ip",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "Returns the health status of the proxy",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "health"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

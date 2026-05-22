@@ -1,0 +1,45 @@
+﻿
+whitelist:
+  - "127.0.0.1"
+  - "192.168.0.0/16"
+  - "192.168.100.50"
+  - "10.10.10.10"
+  - "20.10.50.10"
+
+
+blacklist:
+  - "203.0.113.0/24"
+
+graylist:
+  - "198.51.100.55"
+
+default_policy: "allow"
+
+rate_limit:
+  rps: 10
+  rpm: 100
+  rph: 1000
+  rpd: 10000
+  download_speed: 1048576
+  upload_speed: 524288
+  total_traffic: 104857600
+  max_concurrent_conns: 100
+  new_conns_per_second: 20
+
+cache:
+  enabled: true
+  capacity: 1000
+  max_size_mb: 100
+  default_ttl: 300s
+  cache_3xx: true
+  cache_errors: false
+  error_ttl: 60s
+  max_body_size_kb: 1024
+  min_body_size_kb: 1
+  cache_paths:
+    - "/api/*"
+    - "/public/*"
+  exclude_paths:
+    - "/api/auth/*"
+    - "/api/admin/*"
+  exclude_sensitive: true

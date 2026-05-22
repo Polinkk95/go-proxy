@@ -1,0 +1,165 @@
+info:
+  contact: {}
+paths:
+  /api/cache/invalidate:
+    post:
+      consumes:
+      - application/json
+      description: Invalidates cache by key, prefix, regex or all
+      parameters:
+      - description: Invalidation type and value
+        in: body
+        name: request
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Invalidate cache
+      tags:
+      - cache
+  /api/cache/stats:
+    get:
+      description: Returns current cache size, hits, misses and configuration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get cache statistics
+      tags:
+      - cache
+  /api/ip_access/allowlists:
+    get:
+      description: Returns whitelist, blacklist and graylist
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get all IP lists
+      tags:
+      - ip_access
+    post:
+      consumes:
+      - application/json
+      description: Adds an IP address, CIDR or range to whitelist/blacklist/graylist
+      parameters:
+      - description: IP and type
+        in: body
+        name: request
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Add IP to list
+      tags:
+      - ip_access
+  /api/ip_access/allowlists/{id}:
+    delete:
+      description: Removes an IP address from whitelist/blacklist/graylist
+      parameters:
+      - description: 'List type and IP (format: type:ip)'
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Remove IP from list
+      tags:
+      - ip_access
+  /api/ip_access/check:
+    get:
+      description: Checks if an IP address is allowed, denied or requires CAPTCHA
+      parameters:
+      - description: IP address to check
+        in: query
+        name: ip
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Check IP access
+      tags:
+      - ip_access
+  /api/metrics:
+    get:
+      description: Returns cache statistics and performance metrics
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get proxy metrics
+      tags:
+      - monitoring
+  /api/rate_limit/stats:
+    get:
+      description: Returns current rate limit status for a specific IP
+      parameters:
+      - description: IP address (defaults to client IP)
+        in: query
+        name: ip
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get rate limit statistics for an IP
+      tags:
+      - rate_limit
+  /health:
+    get:
+      description: Returns the health status of the proxy
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - health
+swagger: "2.0"
